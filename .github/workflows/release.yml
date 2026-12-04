@@ -12,6 +12,10 @@ jobs:
     name: Create Release
     runs-on: ubuntu-latest
     needs: test
+    # one release at a time, so a run sees the tag the one before it created and doesn't work out the same version
+    concurrency:
+      group: release
+      cancel-in-progress: false
     permissions:
       contents: write
     outputs:
@@ -30,6 +34,10 @@ jobs:
           # were released as patches. conventionalcommits follows the Conventional Commits spec, which does
           preset: conventionalcommits
           skip-commit: "true"
+          # tag the commit this run is for. Pulling would move HEAD to the tip of master, so back-to-back merges tagged
+          # the same commit twice. gh release create below creates the tag on GITHUB_SHA instead of the action pushing it
+          skip-git-pull: "true"
+          git-push: "false"
           skip-on-empty: "false"
       - name: Create Release
         if: ${{ steps.changelog.outputs.skipped == 'false' }}
