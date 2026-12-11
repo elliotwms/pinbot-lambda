@@ -37,7 +37,7 @@ Build the Lambda as CI does: `GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -ta
 
 ## Conventions
 
-- Commit messages and PR titles use [Conventional Commits](https://www.conventionalcommits.org). Every merge to `master` runs `release.yml`, which works out the next version from them, creates a GitHub release and deploys it. PRs are squash-merged, so the PR title becomes the commit message.
+- Commit messages and PR titles use [Conventional Commits](https://www.conventionalcommits.org). Every merge to `master` runs `release.yml`, which works out the next version from them, creates a GitHub release and deploys it. PRs are squash-merged, so the PR title becomes the commit message; `pr-title.yml` checks it.
 - Dependabot patch and minor updates are approved and auto-merged by `dependabot_reviewer.yml`, using a GitHub App token whose credentials come from [elliotwms/infra](https://github.com/elliotwms/infra).
 - The `Pin` command's definition is `handlers.PinCommand`. `deploy.yml` registers it after each deploy by invoking the function with the `register_commands` task, which overwrites the app's global commands. Commands not defined in code are deleted. It then runs `report_metrics`, so the metrics-missing alarm has data as soon as a stack is deployed.
 
